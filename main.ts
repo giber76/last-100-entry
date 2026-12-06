@@ -28,8 +28,19 @@
 
 import { mkdirSync, writeFileSync } from "node:fs";
 
+// The $100 split, one named part per purchase — each part is a fixed
+// slice of the line, so the entry stays byte-identical when composed:
+//   $40 thrifted suit — look the part for Monday's job interview.
+//   $50 month's bus pass — actually get to the interview, every day.
+//   $10 haircut — finish the look. 40 + 50 + 10 = 100, every dollar named.
+const SPEND_SUIT = "$40 on a thrifted suit for Monday's job interview";
+const SPEND_BUS = "$50 on a month's bus pass to get there";
+const SPEND_HAIRCUT = "the last $10 on a haircut";
+const REASON =
+  "because looking like I already have the job is the cheapest way to land it.";
+
 const MESSAGE =
-  "I'd spend $40 on a thrifted suit for Monday's job interview, $50 on a month's bus pass to get there, and the last $10 on a haircut — because looking like I already have the job is the cheapest way to land it.";
+  `I'd spend ${SPEND_SUIT}, ${SPEND_BUS}, and ${SPEND_HAIRCUT} — ${REASON}`;
 
 const dest = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
